@@ -1,1 +1,51 @@
-<meta charset="utf-8"><script>fetch('index.html-3e71aac7%202-2f08507f.txt').then(r=>r.text()).then(t=>{document.open();document.write(t+'<audio id="bgm" src="Music.mp3" loop></audio><button id="mbtn" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:46px;height:46px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px">♪</button>');document.close();var a=document.getElementById('bgm');document.getElementById('mbtn').onclick=function(){a.paused?a.play():a.pause()};a.play().catch(function(){['click','touchend','keydown'].forEach(function(e){document.addEventListener(e,function(){a.play()},{once:true})})})})</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PhanTom</title>
+<style>html,body{margin:0;background:#04080f}</style>
+<script>
+(function(){
+  var REPO = 'elmansoury987-prog/PhanTom';
+  var OLD = 'index.html-3e71aac7%202-2f08507f.txt';
+
+  function boot(html){
+    document.open();
+    document.write(html + '<audio id="bgm" src="Music.mp3" loop></audio>' +
+      '<button id="mbtn" aria-label="Sound" style="position:fixed;bottom:52px;left:12px;z-index:9999;width:40px;height:40px;border-radius:50%;border:1px solid rgba(190,225,250,.35);background:rgba(6,14,24,.85);color:#dceefb;font-size:16px;line-height:1">&#9834;</button>');
+    document.close();
+    var a = document.getElementById('bgm'), b = document.getElementById('mbtn');
+    b.onclick = function(){ if (a.paused) { a.play(); } else { a.pause(); } };
+    a.play().catch(function(){
+      ['click','touchend','keydown'].forEach(function(e){
+        document.addEventListener(e, function(){ a.play(); }, { once: true });
+      });
+    });
+  }
+
+  async function grab(name){
+    var r = await fetch(encodeURI(name), { cache: 'no-store' });
+    if (!r.ok) throw new Error('miss');
+    return r.text();
+  }
+
+  (async function(){
+    var name = null;
+    try {
+      var r = await fetch('https://api.github.com/repos/' + REPO + '/contents/', { cache: 'no-store' });
+      if (r.ok) {
+        var files = await r.json(), best = -1;
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i], m = /^phantom[-_ ]?v(\d+)/i.exec(f.name);
+          if (!m) continue;
+          if (!/\.(txt|html?)$/i.test(f.name)) continue;
+          var v = parseInt(m[1], 10);
+          if (v > best) { best = v; name = f.name; }
+        }
+      }
+    } catch (e) {}
+
+    var list = name ? [name] : ['phantom-v9.txt', 'phantom-v9.html'];
+    for (var j = 0; j < list.length; j++) {
+      try { boot(await grab(list[j])); return; } catch (e) {}
+    }
+    try { boot(await grab(OLD)); } catch (e) {}
+  })();
+})();
+</script>
